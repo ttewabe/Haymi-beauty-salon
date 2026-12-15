@@ -1,6 +1,5 @@
-import logo from '../assets/Haymi.svg';
-import mobileLogo from '../assets/haymiPhoneV3.svg';
-import pcLogo from '../assets/haymiPhoneV1.svg';
+import logo from '../assets/haymiphoneV3.svg';
+import mobileLogo from '../assets/haymiphoneV3.svg';
 import heroLeft from '../assets/heroLeft.jpg';
 import heroRight from '../assets/heroRight.jpg';
 import heroRight1 from '../assets/heroRight2.jpg';
@@ -54,7 +53,6 @@ import lounge3 from '../assets/gallery/lounge/10148.jpeg';
 const Images = {
   logo,
   mobileLogo,
-  pcLogo,
   heroLeft,
   heroRight,
   heroRight1,

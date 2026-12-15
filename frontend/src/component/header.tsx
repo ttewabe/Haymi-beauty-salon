@@ -41,7 +41,7 @@ const Header: React.FC = () => {
   };
 
   const headerBg =
-    location.pathname === '/gallery' ? '!bg-black' : '!bg-black/95 md:!bg-transparent';
+    location.pathname === '/gallery' ? '!bg-grey' : '!bg-grey/95 md:!bg-transparent';
 
   return (
     <>
@@ -162,10 +162,11 @@ const Header: React.FC = () => {
               className="flex-shrink-0 !cursor-pointer mx-4"
               aria-label="Haymi Beauty Salon home"
             >
-              <span className="flex h-12 items-center font-serif text-4xl font-bold leading-none tracking-tight text-white">
-                <span>H</span>
-                <span className="-ml-[0.65rem] translate-y-[0.18rem] text-[#c5a46d]">S</span>
-              </span>
+              <img
+                src={Images.mobileLogo}
+                alt="Logo"
+                className="h-12 w-auto md:h-16 cursor-pointer"
+              />
             </Link>
             {/* Navigation Links (Right Side) */}
             {navLinks.slice(Math.ceil(navLinks.length / 2)).map((link: NavLink) => (
