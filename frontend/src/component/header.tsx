@@ -157,8 +157,15 @@ const Header: React.FC = () => {
               </Link>
             ))}
             {/* Logo */}
-            <Link to="/#home" className="flex-shrink-0 !cursor-pointer mx-4">
-              <img src={Images.pcLogo} alt="Logo" className="h-10 md:h-12 w-auto cursor-pointer" />
+            <Link
+              to="/#home"
+              className="flex-shrink-0 !cursor-pointer mx-4"
+              aria-label="Haymi Beauty Salon home"
+            >
+              <span className="flex h-12 items-center font-serif text-4xl font-bold leading-none tracking-tight text-white">
+                <span>H</span>
+                <span className="-ml-[0.65rem] translate-y-[0.18rem] text-[#c5a46d]">S</span>
+              </span>
             </Link>
             {/* Navigation Links (Right Side) */}
             {navLinks.slice(Math.ceil(navLinks.length / 2)).map((link: NavLink) => (
