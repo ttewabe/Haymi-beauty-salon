@@ -103,7 +103,7 @@ const Header: React.FC = () => {
                 <Link
                   key={link.id}
                   to={link.label === 'Gallery' ? '/gallery' : `/#${link.href.slice(1) || 'home'}`}
-                  className="block uppercase text-white font-medium !px-4 !py-4 rounded-md transition-all duration-300 hover:bg-[#c5a46d] hover:text-black border-b border-gray-700"
+                  className="block uppercase font-serif text-xl font-bold tracking-wide text-white !px-4 !py-4 rounded-md transition-all duration-300 hover:bg-[#c5a46d] hover:text-black border-b border-gray-700"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {link.label}
@@ -151,7 +151,7 @@ const Header: React.FC = () => {
               <Link
                 key={link.id}
                 to={link.label === 'Gallery' ? '/gallery' : `/#${link.href.slice(1) || 'home'}`}
-                className="uppercase inline-block text-4x1 font-bold md:text-base text-white font-medium !px-2 md:!px-4 !py-1 md:!py-2 rounded-md transition-colors duration-200 hover:bg-[#c5a46d]"
+                className="uppercase inline-block font-serif text-lg font-bold tracking-wide text-white md:text-xl !px-2 md:!px-4 !py-1 md:!py-2 rounded-md transition-colors duration-200 hover:bg-[#c5a46d]"
               >
                 {link.label}
               </Link>
@@ -172,7 +172,7 @@ const Header: React.FC = () => {
               <Link
                 key={link.id}
                 to={link.label === 'Gallery' ? '/gallery' : `/#${link.href.slice(1) || 'home'}`}
-                className="uppercase inline-block text-4x1 font-bold md:text-base text-white font-medium !px-2 md:!px-4 !py-1 md:!py-2 rounded-md transition-colors duration-200 hover:bg-[#c5a46d]"
+                className="uppercase inline-block font-serif text-lg font-bold tracking-wide text-white md:text-xl !px-2 md:!px-4 !py-1 md:!py-2 rounded-md transition-colors duration-200 hover:bg-[#c5a46d]"
               >
                 {link.label}
               </Link>
