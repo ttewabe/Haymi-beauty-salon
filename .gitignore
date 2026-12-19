@@ -1,6 +1,15 @@
 # Node
 frontend/node_modules/
 frontend/dist/
+frontend/dist-ssr/
+frontend/*.local
+frontend/logs/
+frontend/*.log
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/pnpm-debug.log*
+frontend/lerna-debug.log*
 
 # .NET
 **/bin/
@@ -15,5 +24,12 @@ frontend/dist/
 # IDE and OS files
 .vs/
 .idea/
+frontend/.vscode/*
+!frontend/.vscode/extensions.json
+frontend/*.suo
+frontend/*.ntvs*
+frontend/*.njsproj
+frontend/*.sln
+frontend/*.sw?
 .DS_Store
 Thumbs.db
