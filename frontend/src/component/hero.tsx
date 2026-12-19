@@ -24,76 +24,54 @@ const Hero: React.FC = () => {
   };
 
   return (
-    <section className="relative h-screen pt-16 md:-mt-16 text-white">
+    <section className="relative !mt-[var(--header-height,81px)] h-[calc(100vh-var(--header-height,81px))] overflow-hidden text-white">
       {slides.map((s, i) => (
         <div
           key={s.id}
-          className={`absolute inset-0 transition-opacity duration-1000 text-white ${i === index ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}
+          className={`absolute inset-0 flex flex-col bg-[#111827] transition-opacity duration-1000 text-white md:flex-row ${i === index ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}
         >
           <div
-            className="absolute inset-0 bg-cover bg-center"
-            style={{
-              backgroundImage: `url(${s.image})`,
-              filter:
-                i === index ? 'grayscale(10%) brightness(80%)' : 'grayscale(30%) brightness(60%)',
-            }}
-          />
+            className="h-[45%] w-full md:h-full md:w-[90%]"
+          >
+            <img
+              src={s.image}
+              alt=""
+              className="h-full w-full object-contain object-left"
+              style={{
+                filter:
+                  i === index
+                    ? 'grayscale(10%) brightness(80%)'
+                    : 'grayscale(30%) brightness(60%)',
+              }}
+            />
+          </div>
 
-          {s.id === 1 ? (
-            <>
-              <div className="absolute inset-0 bg-gradient-to-l from-black/40 to-black/60 md:from-black/40 md:to-black/60" />
-              <div className="relative w-full h-full flex items-center justify-center md:!justify-end px-4 md:px-6">
-                <div className="w-full md:w-1/2 text-white flex flex-col !gap-3 md:!gap-4 text-center md:text-left">
-                  <p className="text-amber-400 font-medium tracking-widest text-lg md:text-2xl">
-                    {s.titleLine1}
-                  </p>
-                  <h1 className="text-2xl md:text-6xl text-white font-extrabold leading-tight whitespace-pre-wrap">
-                    {s.title}
-                  </h1>
-                  <p className="mt-4 md:mt-6 text-sm md:text-base max-w-lg text-white  mx-auto md:mx-0">
-                    {s.description}
-                  </p>
-                  <div className="mt-6 md:mt-8 flex flex-col md:flex-row items-center gap-4 md:gap-6 justify-center md:justify-start">
-                    <button
-                      className="bg-amber-600 text-white !px-5 !py-2 md:!px-6 md:!py-3 rounded-md uppercase font-semibold !cursor-pointer hover:bg-white hover:text-black text-sm md:text-base"
-                      onClick={handleLearnMore}
-                    >
-                      {s.cta}
-                    </button>
-                    <span className="uppercase tracking-wider text-sm md:text-base text-white">
-                      {s.phone}
-                    </span>
-                  </div>
-                </div>
+          <div
+            className="flex h-[55%] w-full items-center justify-center px-4 md:h-full md:w-[30%] md:px-0"
+          >
+            <div className="flex w-full max-w-xl flex-col gap-3 text-center md:gap-4 md:text-left">
+              <p className="text-lg font-medium tracking-widest text-amber-400 md:text-xl">
+                {s.titleLine1}
+              </p>
+              <h1 className="whitespace-pre-wrap text-2xl font-extrabold leading-tight text-white md:text-4xl lg:text-5xl">
+                {s.title}
+              </h1>
+              <p className="mx-auto max-w-lg text-sm text-gray-200 md:mx-0 md:text-base">
+                {s.description}
+              </p>
+              <div className="mt-4 flex flex-col items-center gap-4 md:mt-6 md:flex-row md:items-center md:justify-start">
+                <button
+                  className="!cursor-pointer rounded-md bg-amber-600 !px-5 !py-2 text-sm font-semibold uppercase text-white hover:bg-white hover:text-black md:!px-6 md:!py-3 md:text-base"
+                  onClick={handleLearnMore}
+                >
+                  {s.cta}
+                </button>
+                <span className="text-sm uppercase tracking-wider text-white md:text-base">
+                  {s.phone}
+                </span>
               </div>
-            </>
-          ) : (
-            <>
-              <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent md:from-black/60 md:via-black/30 md:to-transparent" />
-              <div className="relative !max-w-7xl mx-auto h-full flex items-center px-4 md:px-6 !ml-0 md:!ml-14">
-                <div className="w-full md:w-1/2 text-white md:pl-6 flex flex-col gap-3 md:gap-4 text-center md:text-left">
-                  <p className="text-amber-400 font-medium tracking-widest text-lg md:text-2xl">
-                    {s.titleLine1}
-                  </p>
-                  <h1 className="text-2xl md:text-4xl lg:text-6xl font-extrabold leading-tight whitespace-pre-wrap">
-                    {s.title}
-                  </h1>
-                  <p className="mt-4 md:mt-6 text-sm md:text-base max-w-lg text-gray-200 mx-auto md:mx-0">
-                    {s.description}
-                  </p>
-                  <div className="mt-6 md:mt-8 flex flex-col md:flex-row items-center gap-4 md:gap-6 justify-center md:justify-start">
-                    <button
-                      className="bg-amber-600 text-white !px-5 !py-2 md:!px-6 md:!py-3 rounded-md uppercase font-semibold !cursor-pointer hover:bg-white hover:text-black text-sm md:text-base"
-                      onClick={handleLearnMore}
-                    >
-                      {s.cta}
-                    </button>
-                    <span className="uppercase tracking-wider text-sm md:text-base">{s.phone}</span>
-                  </div>
-                </div>
-              </div>
-            </>
-          )}
+            </div>
+          </div>
         </div>
       ))}
 

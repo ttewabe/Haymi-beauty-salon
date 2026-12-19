@@ -1,6 +1,6 @@
 import Images from './Image';
 import { navLinks } from '../constants';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 
@@ -15,6 +15,26 @@ const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const mobileHeaderRef = useRef<HTMLElement>(null);
+  const desktopHeaderRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const updateHeaderHeight = () => {
+      const height = Math.max(
+        mobileHeaderRef.current?.offsetHeight ?? 0,
+        desktopHeaderRef.current?.offsetHeight ?? 0,
+      );
+
+      document.documentElement.style.setProperty('--header-height', `${height}px`);
+    };
+
+    const resizeObserver = new ResizeObserver(updateHeaderHeight);
+    if (mobileHeaderRef.current) resizeObserver.observe(mobileHeaderRef.current);
+    if (desktopHeaderRef.current) resizeObserver.observe(desktopHeaderRef.current);
+    updateHeaderHeight();
+
+    return () => resizeObserver.disconnect();
+  }, []);
 
   // Handle scrolling to section based on URL hash
   useEffect(() => {
@@ -40,14 +60,14 @@ const Header: React.FC = () => {
     setIsMenuOpen(false);
   };
 
-  const headerBg =
-    location.pathname === '/gallery' ? '!bg-grey' : '!bg-grey/95 md:!bg-transparent';
+  const headerBg = '!bg-[#111827]';
 
   return (
     <>
       {/* Mobile Header */}
       <header
-        className={`w-full fixed top-0 z-[51] ${headerBg} md:absolute md:top-2 block md:hidden`}
+        ref={mobileHeaderRef}
+        className={`w-full fixed top-0 z-[51] ${headerBg} block md:hidden`}
       >
         <div className="!py-3 flex items-center justify-center px-4 ">
           {/* Mobile Menu Button */}
@@ -134,7 +154,8 @@ const Header: React.FC = () => {
 
       {/* Desktop Header */}
       <header
-        className={`w-full absolute top-0 z-30 ${headerBg} hidden md:block overflow-x-hidden`}
+        ref={desktopHeaderRef}
+        className={`w-full fixed top-0 z-30 ${headerBg} hidden md:block overflow-x-hidden`}
       >
         <div className="max-w-screen-xl mx-auto !px-2 md:!px-4 !py-4 flex items-center justify-center">
           <nav className="flex items-center justify-center gap-2 md:gap-4 flex-shrink overflow-hidden text-4x1 font-bold">
