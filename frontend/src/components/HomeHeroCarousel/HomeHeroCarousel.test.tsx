@@ -30,6 +30,11 @@ describe('HomeHeroCarousel', () => {
     expect(slide).toHaveAttribute('aria-hidden', 'false');
     expect(slide).toHaveStyle({ position: 'absolute', opacity: '1' });
     expect(slide).not.toHaveAttribute('$isActive');
+    expect(screen.getAllByAltText('')[0]).toHaveStyle({ width: '100%', objectFit: 'cover' });
+    expect(screen.getAllByAltText('')[0].parentElement?.nextElementSibling).toHaveStyle({
+      position: 'absolute',
+      inset: '0',
+    });
   });
 
   it('advances to the next slide on the timer', () => {

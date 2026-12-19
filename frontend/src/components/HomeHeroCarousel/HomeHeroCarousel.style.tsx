@@ -7,7 +7,7 @@ interface ActiveProps {
 export const HomeHeroCarouselSection = styled.section`
   position: relative;
   margin-top: var(--header-height, 81px);
-  height: calc(100vh - var(--header-height, 81px));
+  height: calc(100vh - var(--header-height, 81px) + 240px);
   overflow: hidden;
   color: #ffffff;
 `;
@@ -29,36 +29,52 @@ export const HomeHeroCarouselSlide = styled.div<ActiveProps>`
 `;
 
 export const HomeHeroCarouselImagePane = styled.div`
-  height: 45%;
+  position: absolute;
+  inset: 0;
+  height: 100%;
   width: 100%;
+  padding: 0;
 
   @media (min-width: 768px) {
+    position: absolute;
+    inset: 0;
     height: 100%;
-    width: 90%;
+    width: 100%;
+    padding: 0 10%;
   }
 `;
 
 export const HomeHeroCarouselImage = styled.img<ActiveProps>`
   height: 100%;
   width: 100%;
-  object-fit: contain;
-  object-position: left;
+  object-fit: cover;
+  object-position: center;
   filter: ${({ $isActive }) =>
     $isActive ? 'grayscale(10%) brightness(80%)' : 'grayscale(30%) brightness(60%)'};
+
+  @media (min-width: 768px) {
+    object-fit: contain;
+    object-position: center;
+  }
 `;
 
 export const HomeHeroCarouselTextPane = styled.div`
+  position: absolute;
+  inset: 0;
   display: flex;
-  height: 55%;
+  height: 100%;
   width: 100%;
   align-items: center;
   justify-content: center;
   padding: 0 1rem;
+  background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.55));
+  z-index: 1;
 
   @media (min-width: 768px) {
-    height: 100%;
-    width: 30%;
-    padding: 0;
+    position: absolute;
+    inset: 0;
+    justify-content: center;
+    padding: 0 2rem;
   }
 `;
 
@@ -71,8 +87,9 @@ export const HomeHeroCarouselTextContent = styled.div`
   text-align: center;
 
   @media (min-width: 768px) {
+    width: 70%;
     gap: 1rem;
-    text-align: left;
+    text-align: center;
   }
 `;
 
