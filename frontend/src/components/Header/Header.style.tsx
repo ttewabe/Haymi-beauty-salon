@@ -1,0 +1,233 @@
+import styled from 'styled-components';
+
+interface HeaderVariantProps {
+  $isMobile: boolean;
+}
+
+interface DividerProps {
+  $isDesktop: boolean;
+}
+
+export const HeaderShell = styled.header<HeaderVariantProps>`
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: #111827;
+  z-index: 30;
+  overflow-x: hidden;
+
+  z-index: ${({ $isMobile }) => ($isMobile ? 51 : 30)};
+  display: ${({ $isMobile }) => ($isMobile ? 'block' : 'none')};
+
+  @media (min-width: 768px) {
+    display: ${({ $isMobile }) => ($isMobile ? 'none' : 'block')};
+  }
+`;
+
+export const MobileBar = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1rem;
+`;
+
+export const DesktopDecorWrap = styled.div`
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.8;
+  }
+`;
+
+export const MenuButton = styled.button`
+  position: absolute;
+  left: 1rem;
+  padding: 0.5rem;
+  color: #ffffff;
+  outline: none;
+`;
+
+export const MenuIcon = styled.svg`
+  width: 1.75rem;
+  height: 1.75rem;
+`;
+
+export const LogoLink = styled.div`
+  flex-shrink: 0;
+  cursor: pointer;
+`;
+
+export const LogoImage = styled.img`
+  height: 3rem;
+  width: auto;
+  cursor: pointer;
+
+  @media (min-width: 768px) {
+    height: 4rem;
+  }
+`;
+
+export const MobileMenu = styled.div`
+  background: rgba(0, 0, 0, 0.95);
+  padding: 1rem;
+  font-weight: 700;
+`;
+
+export const MobileNav = styled.nav`
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-weight: 700;
+`;
+
+export const MenuItem = styled.div`
+  cursor: pointer;
+  padding: 1rem;
+  border-bottom: 1px solid #374151;
+
+  &:hover {
+    opacity: 0.8;
+  }
+`;
+
+export const DecorImage = styled.img`
+  height: 3rem;
+  width: 3rem;
+  border-radius: 9999px;
+  transition: transform 150ms;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+`;
+
+export const MobileNavLink = styled.div`
+  display: block;
+  padding: 1rem;
+  border-radius: 0.375rem;
+  border-bottom: 1px solid #374151;
+  font-family: serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: #ffffff;
+  transition: all 300ms;
+
+  &:hover {
+    background: #c5a46d;
+    color: #000000;
+  }
+`;
+
+export const MobileBookWrap = styled.div`
+  margin-top: 1rem;
+  padding: 0 1rem;
+`;
+
+export const MobileBookButton = styled.button`
+  width: 100%;
+  cursor: pointer;
+  border-radius: 0.375rem;
+  background: #d97706;
+  padding: 0.75rem 1rem;
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  filter: drop-shadow(0 4px 10px rgba(255, 215, 0, 0.6));
+
+  &:hover {
+    background: #ffffff;
+    color: #000000;
+  }
+`;
+
+export const HeaderDivider = styled.div<DividerProps>`
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 0.5rem;
+
+  margin-top: ${({ $isDesktop }) => ($isDesktop ? '0.75rem' : '0.5rem')};
+`;
+
+export const DesktopInner = styled.div`
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1rem 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @media (min-width: 768px) {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+`;
+
+export const DesktopNav = styled.nav`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-shrink: 1;
+  overflow: hidden;
+  font-weight: 700;
+
+  @media (min-width: 768px) {
+    gap: 1rem;
+  }
+`;
+
+export const DesktopNavLink = styled.div`
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  font-family: serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: #ffffff;
+  transition: background 200ms;
+
+  &:hover {
+    background: #c5a46d;
+  }
+
+  @media (min-width: 768px) {
+    padding: 0.5rem 1rem;
+    font-size: 1.25rem;
+  }
+`;
+
+export const DesktopLogoLink = styled.div`
+  flex-shrink: 0;
+  margin: 0 1rem;
+  cursor: pointer;
+`;
+
+export const DesktopBookWrap = styled.div`
+  position: absolute;
+  right: 1rem;
+  flex-shrink: 0;
+`;
+
+export const DesktopBookButton = styled.button`
+  cursor: pointer;
+  border-radius: 0.375rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  filter: drop-shadow(0 4px 10px rgba(255, 215, 0, 0.6));
+  transition: all 200ms;
+
+  &:hover {
+    background: #eab308;
+    color: #000000;
+  }
+
+  @media (min-width: 768px) {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+  }
+`;

@@ -1,0 +1,10 @@
+import { vi } from 'vitest';
+
+class ResizeObserverMock {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+
+vi.stubGlobal('ResizeObserver', ResizeObserverMock);
+vi.stubGlobal('scrollTo', vi.fn());

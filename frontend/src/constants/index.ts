@@ -1,4 +1,4 @@
-import Images from '../component/Image';
+import Images from '../shared/assets';
 
 export const slides = [
   {
