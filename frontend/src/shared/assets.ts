@@ -1,47 +1,43 @@
-import logo from '../assets/haymiphoneV3.svg';
-import mobileLogo from '../assets/haymiphoneV3.svg';
-import heroLeft from '../assets/heroLeft.jpg';
-import heroRight from '../assets/heroRight.jpg';
-import heroRight1 from '../assets/heroRight2.jpg';
-import belowHero from '../assets/below-hero.png';
-import service1 from '../assets/service1.png';
-import service2 from '../assets/service2.jpg';
-import service3 from '../assets/service3.jpg';
-import service4 from '../assets/service4.png';
-import service5 from '../assets/service5.png';
-import service6 from '../assets/service6.png';
-import welcome from '../assets/warm-welcome.jpg';
-import blurBackgroundBelowWarmWelcome from '../assets/blured-background.jpg';
-import galleryFixed from '../assets/galleryFixedBackground.jpg';
-import eyelash1 from '../assets/gallery/hair-wash/10088.jpg';
-import eyebrow1 from '../assets/gallery/hair-style/10120.jpg';
-import eyebrow2 from '../assets/gallery/hair-style/10121.jpg';
-import eyebrow8 from '../assets/gallery/hair-style/10127.jpg';
-import eyebrow13 from '../assets/gallery/hair-style/10132.jpg';
-import braid1 from '../assets/gallery/braid/10031.jpg';
-import braid2 from '../assets/gallery/braid/10034.jpg';
-import braid3 from '../assets/gallery/braid/10053.jpg';
-import braid4 from '../assets/gallery/braid/10089.jpg';
-import haircut3 from '../assets/gallery/hair-cut/10127.jpg';
-import haircut5 from '../assets/gallery/hair-cut/10133.jpg';
-import haircut6 from '../assets/gallery/hair-cut/10137.jpg';
-import haircut7 from '../assets/gallery/hair-cut/10138.jpg';
-import haircolor1 from '../assets/gallery/hair-color/hair-colour-1.jpg';
-import haircolor2 from '../assets/gallery/hair-color/hair-colour-2.jpg';
-import haircolor3 from '../assets/gallery/hair-color/hair-colour-5.jpg';
-import haircolor4 from '../assets/gallery/hair-color/hair-colour-7.jpg';
-import shampoo1 from '../assets/gallery/shampoo/shampoo1.jpg';
-import shampoo2 from '../assets/gallery/shampoo/shampoo2.jpg';
-import shampoo3 from '../assets/gallery/shampoo/shampoo3.jpg';
-import lounge2 from '../assets/gallery/lounge/10147.jpeg';
-import lounge3 from '../assets/gallery/lounge/10148.jpeg';
+const assetUrl = (path: string) => `/assets/${path}`;
 
 const Images = {
-  logo, mobileLogo, heroLeft, heroRight, heroRight1, belowHero, service1, service2,
-  service3, service4, service5, service6, welcome, blurBackgroundBelowWarmWelcome,
-  galleryFixed, eyelash1, eyebrow1, eyebrow2, eyebrow8, eyebrow13, braid1, braid2,
-  braid3, braid4, haircut3, haircut5, haircut6, haircut7, haircolor1, haircolor2,
-  haircolor3, haircolor4, shampoo1, shampoo2, shampoo3, lounge2, lounge3,
+  logo: assetUrl('haymiphoneV3.svg'),
+  mobileLogo: assetUrl('haymiphoneV3.svg'),
+  heroLeft: assetUrl('heroLeft.jpg'),
+  heroRight: assetUrl('heroRight.jpg'),
+  heroRight1: assetUrl('heroRight2.jpg'),
+  belowHero: assetUrl('below-hero.png'),
+  service1: assetUrl('service1.png'),
+  service2: assetUrl('service2.jpg'),
+  service3: assetUrl('service3.jpg'),
+  service4: assetUrl('service4.png'),
+  service5: assetUrl('service5.png'),
+  service6: assetUrl('service6.png'),
+  welcome: assetUrl('warm-welcome.jpg'),
+  blurBackgroundBelowWarmWelcome: assetUrl('blured-background.jpg'),
+  galleryFixed: assetUrl('galleryFixedBackground.jpg'),
+  eyelash1: assetUrl('gallery/hair-wash/10088.jpg'),
+  eyebrow1: assetUrl('gallery/hair-style/10120.jpg'),
+  eyebrow2: assetUrl('gallery/hair-style/10121.jpg'),
+  eyebrow8: assetUrl('gallery/hair-style/10127.jpg'),
+  eyebrow13: assetUrl('gallery/hair-style/10132.jpg'),
+  braid1: assetUrl('gallery/braid/10031.jpg'),
+  braid2: assetUrl('gallery/braid/10034.jpg'),
+  braid3: assetUrl('gallery/braid/10053.jpg'),
+  braid4: assetUrl('gallery/braid/10089.jpg'),
+  haircut3: assetUrl('gallery/hair-cut/10127.jpg'),
+  haircut5: assetUrl('gallery/hair-cut/10133.jpg'),
+  haircut6: assetUrl('gallery/hair-cut/10137.jpg'),
+  haircut7: assetUrl('gallery/hair-cut/10138.jpg'),
+  haircolor1: assetUrl('gallery/hair-color/hair-colour-1.jpg'),
+  haircolor2: assetUrl('gallery/hair-color/hair-colour-2.jpg'),
+  haircolor3: assetUrl('gallery/hair-color/hair-colour-5.jpg'),
+  haircolor4: assetUrl('gallery/hair-color/hair-colour-7.jpg'),
+  shampoo1: assetUrl('gallery/shampoo/shampoo1.jpg'),
+  shampoo2: assetUrl('gallery/shampoo/shampoo2.jpg'),
+  shampoo3: assetUrl('gallery/shampoo/shampoo3.jpg'),
+  lounge2: assetUrl('gallery/lounge/10147.jpeg'),
+  lounge3: assetUrl('gallery/lounge/10148.jpeg'),
 };
 
 export default Images;
