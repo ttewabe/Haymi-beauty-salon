@@ -8,7 +8,12 @@ afterEach(cleanup);
 
 describe('App', () => {
   it('renders the application shell', () => {
-    render(<MemoryRouter><App /></MemoryRouter>);
+    render(
+      <MemoryRouter>
+        <App />
+      </MemoryRouter>,
+    );
+
     expect(screen.getByRole('main')).toBeInTheDocument();
     expect(screen.getByRole('main').parentElement).toHaveStyle({
       display: 'flex',
