@@ -91,8 +91,8 @@ export const NavigationLink = styled(NavLink)`
   position: relative;
   padding: 0.75rem 0;
   color: #cbd5e1;
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: 1.125rem;
+  font-weight: 800;
   white-space: nowrap;
   transition: color 180ms ease;
 
@@ -132,13 +132,12 @@ export const HeaderBookingButton = styled.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
   border-radius: 9999px;
-  padding: 0.7rem 1.5rem;
+  padding: 0.8rem 1.75rem;
   background: linear-gradient(90deg, #007bff, #00d48a);
   color: #ffffff;
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: 1.125rem;
+  font-weight: 800;
   white-space: nowrap;
   cursor: pointer;
   transition: filter 180ms ease, box-shadow 180ms ease, transform 180ms ease;
@@ -154,16 +153,6 @@ export const HeaderBookingButton = styled.button`
     outline-offset: 3px;
   }
 
-  @media (max-width: 480px) {
-    gap: 0.3rem;
-    padding: 0.65rem 0.75rem;
-    font-size: 0.875rem;
-  }
-
-  @media (max-width: 380px) {
-    padding: 0.6rem;
-    font-size: 0.8rem;
-  }
 `;
 
 export const DesktopBookingButton = styled(HeaderBookingButton)`
@@ -177,25 +166,35 @@ export const MobileBookingButton = styled(HeaderBookingButton)`
   margin: 0.75rem;
 `;
 
-export const MobileHeaderMenuToggle = styled.button`
-  display: none;
+const MenuIconButton = styled.button`
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.4rem;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(0, 212, 138, 0.55);
+  border-radius: 50%;
+  background: rgba(0, 123, 255, 0.12);
   color: #ffffff;
   cursor: pointer;
+  transition: background 180ms ease, box-shadow 180ms ease;
+
+  &:hover {
+    background: linear-gradient(90deg, #007bff, #00d48a);
+    box-shadow: 0 0 16px rgba(0, 174, 193, 0.35);
+  }
 
   &:focus-visible {
     outline: 2px solid #00d48a;
     outline-offset: 2px;
   }
+`;
+
+export const MobileHeaderMenuToggle = styled(MenuIconButton)`
+  display: none;
 
   @media (max-width: 899px) {
     display: inline-flex;
-  }
-
-  @media (max-width: 380px) {
-    padding: 0.25rem;
   }
 `;
 
@@ -204,16 +203,8 @@ export const MobileHeaderMenuIcon = styled.svg`
   height: 1.5rem;
 `;
 
-export const MobileMenuCloseButton = styled.button`
+export const MobileMenuCloseButton = styled(MenuIconButton)`
   align-self: flex-end;
-  padding: 0.4rem;
-  color: #ffffff;
-  cursor: pointer;
-
-  &:focus-visible {
-    outline: 2px solid #00d48a;
-    outline-offset: 2px;
-  }
 `;
 
 export const MobileNavigation = styled.nav`
@@ -230,6 +221,7 @@ export const MobileNavigation = styled.nav`
 
   ${NavigationLink} {
     padding: 0.75rem;
+    font-size: 1.25rem;
   }
 
   @media (min-width: 900px) {

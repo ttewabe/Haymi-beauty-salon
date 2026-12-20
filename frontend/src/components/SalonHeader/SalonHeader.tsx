@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FiCalendar } from 'react-icons/fi';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { navLinks } from '../../constants';
 import {
@@ -72,7 +71,6 @@ const SalonHeader: React.FC = () => {
         </DesktopNavigation>
         <HeaderActions>
           <DesktopBookingButton onClick={handleBookNow}>
-            <FiCalendar aria-hidden="true" size={18} />
             Book Now
           </DesktopBookingButton>
           <MobileHeaderMenuToggle
@@ -97,7 +95,6 @@ const SalonHeader: React.FC = () => {
           </MobileMenuCloseButton>
           {navigationLinks}
           <MobileBookingButton onClick={handleBookNow}>
-            <FiCalendar aria-hidden="true" size={18} />
             Book Now
           </MobileBookingButton>
         </MobileNavigation>

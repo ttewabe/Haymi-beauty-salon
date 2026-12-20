@@ -49,7 +49,9 @@ describe('SalonHeader', () => {
     };
 
     render(<MemoryRouter initialEntries={['/services']}><SalonHeader /><Location /></MemoryRouter>);
-    fireEvent.click(screen.getByRole('button', { name: 'Book Now' }));
+    const button = screen.getByRole('button', { name: 'Book Now' });
+    expect(button.querySelector('svg')).not.toBeInTheDocument();
+    fireEvent.click(button);
     expect(screen.getByText('/#contacts true')).toBeInTheDocument();
   });
 
@@ -62,7 +64,9 @@ describe('SalonHeader', () => {
     render(<MemoryRouter initialEntries={['/services']}><SalonHeader /><Location /></MemoryRouter>);
     fireEvent.click(screen.getByLabelText('Toggle menu'));
     const menu = screen.getByRole('navigation', { name: 'Mobile navigation' });
-    fireEvent.click(within(menu).getByRole('button', { name: 'Book Now' }));
+    const button = within(menu).getByRole('button', { name: 'Book Now' });
+    expect(button.querySelector('svg')).not.toBeInTheDocument();
+    fireEvent.click(button);
     expect(screen.getByText('/#contacts true')).toBeInTheDocument();
     expect(screen.queryByRole('navigation', { name: 'Mobile navigation' })).not.toBeInTheDocument();
   });
