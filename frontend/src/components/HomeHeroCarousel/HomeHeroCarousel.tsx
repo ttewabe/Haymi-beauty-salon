@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { slides } from '../../constants';
+import { slides, type HeroSlideAction } from '../../constants';
 import {
   HomeHeroCarouselActions,
   HomeHeroCarouselDescription,
@@ -28,11 +28,13 @@ const HomeHeroCarousel: React.FC = () => {
     return () => clearInterval(id);
   }, []);
 
-  const handleLearnMore = () => {
+  const handleSlideAction = (action: HeroSlideAction) => {
+    const target = action === 'book-now' ? 'contacts' : 'services';
+
     if (location.pathname !== '/') {
-      navigate('/#services');
+      navigate(`/#${target}`);
     } else {
-      document.getElementById('services')?.scrollIntoView({
+      document.getElementById(target)?.scrollIntoView({
         behavior: 'smooth',
         block: 'start',
       });
@@ -52,12 +54,18 @@ const HomeHeroCarousel: React.FC = () => {
 
             <HomeHeroCarouselTextPane>
               <HomeHeroCarouselTextContent>
-                <HomeHeroCarouselEyebrow>{slide.titleLine1}</HomeHeroCarouselEyebrow>
+                {slide.titleLine1 && (
+                  <HomeHeroCarouselEyebrow>{slide.titleLine1}</HomeHeroCarouselEyebrow>
+                )}
                 <HomeHeroCarouselTitle>{slide.title}</HomeHeroCarouselTitle>
                 <HomeHeroCarouselDescription>{slide.description}</HomeHeroCarouselDescription>
                 <HomeHeroCarouselActions>
-                  <HomeHeroCarouselLearnMoreButton onClick={handleLearnMore}>{slide.cta}</HomeHeroCarouselLearnMoreButton>
-                  <HomeHeroCarouselPhone>{slide.phone}</HomeHeroCarouselPhone>
+                  <HomeHeroCarouselLearnMoreButton
+                    onClick={() => handleSlideAction(slide.action)}
+                  >
+                    {slide.cta}
+                  </HomeHeroCarouselLearnMoreButton>
+                  {slide.phone && <HomeHeroCarouselPhone>{slide.phone}</HomeHeroCarouselPhone>}
                 </HomeHeroCarouselActions>
               </HomeHeroCarouselTextContent>
             </HomeHeroCarouselTextPane>

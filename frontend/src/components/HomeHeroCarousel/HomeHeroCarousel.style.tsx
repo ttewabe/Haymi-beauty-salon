@@ -131,6 +131,7 @@ export const HomeHeroCarouselDescription = styled.p`
   font-size: 0.875rem;
   line-height: 1.25rem;
   color: #e5e7eb;
+  white-space: pre-line;
 
   @media (min-width: 768px) {
     margin-left: 0;

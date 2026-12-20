@@ -19,7 +19,7 @@ export const SalonHeaderContainer = styled.header<HeaderVariantProps>`
   z-index: ${({ $isMobile }) => ($isMobile ? 51 : 30)};
   display: ${({ $isMobile }) => ($isMobile ? 'block' : 'none')};
 
-  @media (min-width: 768px) {
+  @media (min-width: 900px) {
     display: ${({ $isMobile }) => ($isMobile ? 'none' : 'block')};
   }
 `;
@@ -62,7 +62,7 @@ export const SalonHeaderLogoImage = styled.img`
   width: auto;
   cursor: pointer;
 
-  @media (min-width: 768px) {
+  @media (min-width: 900px) {
     height: 4rem;
   }
 `;
@@ -150,14 +150,15 @@ export const SalonHeaderDivider = styled.div<DividerProps>`
 `;
 
 export const DesktopHeaderContainer = styled.div`
+  width: 100%;
   max-width: 1280px;
   margin: 0 auto;
   padding: 1rem 0.5rem;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: center;
 
-  @media (min-width: 768px) {
+  @media (min-width: 900px) {
     padding-left: 1rem;
     padding-right: 1rem;
   }
@@ -167,22 +168,28 @@ export const DesktopNavigation = styled.nav`
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.25rem;
   flex-shrink: 1;
   overflow: hidden;
   font-weight: 700;
+  grid-column: 2;
+  min-width: 0;
 
-  @media (min-width: 768px) {
+  @media (min-width: 900px) {
+    gap: 0.5rem;
+  }
+
+  @media (min-width: 1100px) {
     gap: 1rem;
   }
 `;
 
 export const DesktopNavigationLink = styled.div`
   display: inline-block;
-  padding: 0.25rem 0.5rem;
+  padding: 0.25rem 0.35rem;
   border-radius: 0.375rem;
   font-family: serif;
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.025em;
   text-transform: uppercase;
@@ -193,7 +200,12 @@ export const DesktopNavigationLink = styled.div`
     background: #c5a46d;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 900px) {
+    padding: 0.35rem 0.5rem;
+    font-size: 1.05rem;
+  }
+
+  @media (min-width: 1100px) {
     padding: 0.5rem 1rem;
     font-size: 1.25rem;
   }
@@ -201,21 +213,26 @@ export const DesktopNavigationLink = styled.div`
 
 export const DesktopHeaderLogoLink = styled.div`
   flex-shrink: 0;
-  margin: 0 1rem;
+  margin: 0 0.5rem;
   cursor: pointer;
+
+  @media (min-width: 1100px) {
+    margin: 0 1rem;
+  }
 `;
 
 export const DesktopHeaderBookingWrapper = styled.div`
-  position: absolute;
-  right: 1rem;
+  grid-column: 3;
+  justify-self: end;
   flex-shrink: 0;
+
 `;
 
 export const DesktopHeaderBookingButton = styled.button`
   cursor: pointer;
   border-radius: 0.375rem;
   padding: 0.25rem 0.5rem;
-  font-size: 2.25rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: #ffffff;
   filter: drop-shadow(0 4px 10px rgba(255, 215, 0, 0.6));
@@ -226,7 +243,12 @@ export const DesktopHeaderBookingButton = styled.button`
     color: #000000;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 900px) {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  @media (min-width: 1100px) {
     padding: 0.5rem 1rem;
     font-size: 1rem;
   }

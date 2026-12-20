@@ -62,4 +62,14 @@ describe('HomeHeroCarousel', () => {
         .closest('[aria-hidden]'),
     ).toHaveAttribute('aria-hidden', 'false');
   });
+
+  it('shows the salon introduction and Book Now action in a carousel slide', () => {
+    renderHomeHeroCarousel();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Go to slide 4' }));
+
+    expect(screen.getByRole('heading', { name: 'TIME FOR A CHANGE?' })).toBeInTheDocument();
+    expect(screen.getByText(/Welcome to Haymi Salon/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'BOOK NOW' })).toBeInTheDocument();
+  });
 });
