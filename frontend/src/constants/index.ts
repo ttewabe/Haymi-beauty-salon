@@ -129,10 +129,9 @@ export const reviews = [
 
 /* ------------------------------- Nav Links -------------------------------- */
 export const navLinks = [
-  { id: 4, href: '/gallery', label: 'Gallery' },
+  { id: 1, href: '#home', label: 'Home' },
   { id: 2, href: '#services', label: 'Services' },
-  { id: 3, href: '#pricing', label: 'Pricing' },
-  { id: 6, href: '#contacts', label: 'Contact Us' },
+  { id: 4, href: '/gallery', label: 'Gallery' },
 ];
 
 // constants/index.ts

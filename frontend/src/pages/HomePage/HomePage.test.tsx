@@ -32,4 +32,16 @@ describe('HomePage', () => {
 
     expect(screen.getByRole('heading', { name: 'CONTACT US' })).toBeInTheDocument();
   });
+
+  it('shows pricing before customer reviews', () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <HomePage />
+      </MemoryRouter>,
+    );
+
+    const pricing = screen.getByText('Service menu');
+    const reviews = screen.getByText('Customer Reviews');
+    expect(pricing.compareDocumentPosition(reviews) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
 });

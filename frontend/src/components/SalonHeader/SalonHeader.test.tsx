@@ -9,7 +9,11 @@ afterEach(cleanup);
 describe('SalonHeader', () => {
   it('renders navigation and logo', () => {
     render(<MemoryRouter><SalonHeader /></MemoryRouter>);
+    expect(screen.getAllByText('Home').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Services').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Gallery').length).toBeGreaterThan(0);
+    expect(screen.queryByText('Pricing')).not.toBeInTheDocument();
+    expect(screen.queryByText('Contact Us')).not.toBeInTheDocument();
     expect(screen.getAllByAltText('Logo').length).toBeGreaterThan(0);
     expect(screen.getAllByRole('banner')[0]).toHaveStyle({ position: 'fixed' });
   });
