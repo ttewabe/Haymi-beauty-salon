@@ -43,4 +43,10 @@ describe('HomePage', () => {
     expect(screen.queryByText('Service menu')).not.toBeInTheDocument();
     expect(screen.getByText('Customer Reviews')).toBeInTheDocument();
   });
+
+  it('shows both About sections below the carousel', () => {
+    render(<MemoryRouter><HomePage /></MemoryRouter>);
+    expect(screen.getByRole('heading', { name: 'TIME FOR A CHANGE?' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Are you ready to Haymi Salon?' })).toBeInTheDocument();
+  });
 });

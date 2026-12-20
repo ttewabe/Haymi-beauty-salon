@@ -9,7 +9,8 @@ afterEach(cleanup);
 describe('SalonHeader', () => {
   it('renders navigation and logo', () => {
     render(<MemoryRouter><SalonHeader /></MemoryRouter>);
-    expect(screen.getAllByText('Home').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('About').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('About')[0].closest('a')).toHaveAttribute('href', '/about#about');
     expect(screen.getAllByText('Services').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Gallery').length).toBeGreaterThan(0);
     expect(screen.queryByText('Pricing')).not.toBeInTheDocument();

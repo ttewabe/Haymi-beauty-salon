@@ -44,15 +44,6 @@ export const slides: HeroSlide[] = [
     phone: 'CALL US (945) 426-0210',
     action: 'learn-more',
   },
-  {
-    id: 4,
-    image: Images.belowHero,
-    title: 'TIME FOR A CHANGE?',
-    description:
-      'Welcome to Haymi Salon, a friendly hair and beauty salon in Lavon. We enjoy meeting new clients and making everyone feel comfortable and relaxed.\n\nOur stylists focus on giving you a look that suits you and brings out your natural beauty. Whether you want a small change or a brand-new style, we are here to help.',
-    cta: 'BOOK NOW',
-    action: 'book-now',
-  },
 ];
 
 /* ------------------------------ Services List ----------------------------- */
@@ -129,7 +120,7 @@ export const reviews = [
 
 /* ------------------------------- Nav Links -------------------------------- */
 export const navLinks = [
-  { id: 1, href: '#home', label: 'Home' },
+  { id: 1, href: '/about#about', label: 'About' },
   { id: 2, href: '/services', label: 'Services' },
   { id: 4, href: '/gallery', label: 'Gallery' },
 ];
