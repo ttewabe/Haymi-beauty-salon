@@ -1,16 +1,16 @@
 import styled from 'styled-components';
 
 export const ServicesPageSection = styled.section`
-  padding: 2rem 0;
+  padding: calc(var(--header-height, 81px) + 2rem) 0 2rem;
   background: #000000;
   color: #ffffff;
 
   @media (min-width: 768px) {
-    padding: 3.5rem 2rem;
+    padding: calc(var(--header-height, 109px) + 3.5rem) 2rem 3.5rem;
   }
 
   @media (min-width: 1024px) {
-    padding: 3.5rem 7.5rem;
+    padding: calc(var(--header-height, 109px) + 3.5rem) 7.5rem 3.5rem;
   }
 `;
 

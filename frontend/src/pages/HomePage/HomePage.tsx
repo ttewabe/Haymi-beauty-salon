@@ -2,7 +2,6 @@ import React from 'react';
 import { useLocation } from 'react-router-dom';
 import SalonCallToActionSection from '../../components/SalonCallToActionSection';
 import HomeHeroCarousel from '../../components/HomeHeroCarousel';
-import SalonServiceMenu from '../../components/SalonServiceMenu';
 import CustomerReviewCarousel from '../../components/CustomerReviewCarousel';
 import ContactPage from '../ContactPage';
 import { HomePageSection, HomePageContainer } from './HomePage.style';
@@ -20,7 +19,6 @@ const HomePage: React.FC = () => {
     <HomePageContainer>
       <HomeHeroCarousel />
       <SalonCallToActionSection />
-      <HomePageSection id="pricing"><SalonServiceMenu /></HomePageSection>
       <CustomerReviewCarousel />
       {showContact && <HomePageSection id="contacts"><ContactPage /></HomePageSection>}
     </HomePageContainer>

@@ -33,15 +33,14 @@ describe('HomePage', () => {
     expect(screen.getByRole('heading', { name: 'CONTACT US' })).toBeInTheDocument();
   });
 
-  it('shows pricing before customer reviews', () => {
+  it('does not show the service menu on the home page', () => {
     render(
       <MemoryRouter initialEntries={['/']}>
         <HomePage />
       </MemoryRouter>,
     );
 
-    const pricing = screen.getByText('Service menu');
-    const reviews = screen.getByText('Customer Reviews');
-    expect(pricing.compareDocumentPosition(reviews) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByText('Service menu')).not.toBeInTheDocument();
+    expect(screen.getByText('Customer Reviews')).toBeInTheDocument();
   });
 });

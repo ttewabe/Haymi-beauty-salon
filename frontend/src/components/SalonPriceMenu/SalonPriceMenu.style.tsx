@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-export const SalonServiceMenuSection = styled.section`
+export const SalonPriceMenuSection = styled.section`
   position: relative;
   padding: 5rem 0;
   background-attachment: fixed;
@@ -10,13 +10,13 @@ export const SalonServiceMenuSection = styled.section`
   overflow-x: hidden;
 `;
 
-export const SalonServiceMenuOverlay = styled.div`
+export const SalonPriceMenuOverlay = styled.div`
   position: absolute;
   inset: 0;
   background: rgba(0, 0, 0, 0.7);
 `;
 
-export const SalonServiceMenuInner = styled.div`
+export const SalonPriceMenuInner = styled.div`
   position: relative;
   z-index: 50;
   display: flex;
@@ -27,7 +27,7 @@ export const SalonServiceMenuInner = styled.div`
   gap: 4rem;
 `;
 
-export const SalonServiceMenuPanelWrapper = styled.div`
+export const SalonPriceMenuPanelWrapper = styled.div`
   width: 90%;
 
   @media (min-width: 768px) {
@@ -35,7 +35,7 @@ export const SalonServiceMenuPanelWrapper = styled.div`
   }
 `;
 
-export const SalonServiceMenuPanel = styled.div`
+export const SalonPriceMenuPanel = styled.div`
   margin: 0 auto;
   padding: 3rem;
   background: rgba(17, 24, 39, 0.9);
@@ -43,7 +43,7 @@ export const SalonServiceMenuPanel = styled.div`
   filter: drop-shadow(0 4px 10px rgba(255, 215, 0, 0.6));
 `;
 
-export const SalonServiceMenuTitle = styled.h2`
+export const SalonPriceMenuTitle = styled.h2`
   margin-bottom: 1rem;
   text-align: center;
   font-size: 2.25rem;
@@ -51,7 +51,7 @@ export const SalonServiceMenuTitle = styled.h2`
   text-transform: uppercase;
 `;
 
-export const SalonServiceMenuDecoration = styled.div`
+export const SalonPriceMenuDecoration = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
@@ -60,20 +60,20 @@ export const SalonServiceMenuDecoration = styled.div`
   font-size: 1.875rem;
 `;
 
-export const SalonServiceMenuTilde = styled.span`
+export const SalonPriceMenuTilde = styled.span`
   margin-right: 0.5rem;
 `;
 
-export const SalonServiceMenuStar = styled.span`
+export const SalonPriceMenuStar = styled.span`
   font-size: 1.25rem;
 `;
 
-export const SalonServiceMenuIntroduction = styled.div`
+export const SalonPriceMenuIntroduction = styled.div`
   margin-bottom: 2rem;
   color: #d1d5db;
 `;
 
-export const SalonServiceMenuSubtitle = styled.h3`
+export const SalonPriceMenuSubtitle = styled.h3`
   margin-bottom: 1.5rem;
   text-align: center;
   font-size: 1.875rem;
@@ -81,24 +81,24 @@ export const SalonServiceMenuSubtitle = styled.h3`
   color: #f97316;
 `;
 
-export const SalonServiceMenuDescription = styled.p`
+export const SalonPriceMenuDescription = styled.p`
   text-align: center;
   font-size: 1.125rem;
   line-height: 1.75;
 `;
 
-export const SalonServiceMenuList = styled.div`
+export const SalonPriceMenuList = styled.div`
   margin-top: 2rem;
   display: flex;
   flex-direction: column;
   gap: 2rem;
 `;
 
-export const SalonServiceMenuCategory = styled.div`
+export const SalonPriceMenuCategory = styled.div`
   padding-bottom: 1.5rem;
 `;
 
-export const SalonServiceMenuCategoryTitle = styled.h3`
+export const SalonPriceMenuCategoryTitle = styled.h3`
   margin-bottom: 1rem;
   font-size: 1.5rem;
   font-weight: 700;
@@ -106,14 +106,14 @@ export const SalonServiceMenuCategoryTitle = styled.h3`
   text-transform: uppercase;
 `;
 
-export const SalonServiceMenuServiceList = styled.ul`
+export const SalonPriceMenuServiceList = styled.ul`
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
   color: #d1d5db;
 `;
 
-export const SalonServiceMenuServiceRow = styled.li`
+export const SalonPriceMenuServiceRow = styled.li`
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -131,14 +131,14 @@ export const SalonServiceMenuServiceRow = styled.li`
   }
 `;
 
-export const SalonServiceMenuServiceName = styled.span`
+export const SalonPriceMenuServiceName = styled.span`
   margin-right: 2rem;
   font-size: 1.125rem;
   text-align: left;
   flex: 1;
 `;
 
-export const SalonServiceMenuDottedLine = styled.span`
+export const SalonPriceMenuDottedLine = styled.span`
   display: none;
   flex: 1;
   border-bottom: 1px dotted #9ca3af;
@@ -148,7 +148,7 @@ export const SalonServiceMenuDottedLine = styled.span`
   }
 `;
 
-export const SalonServiceMenuServicePrice = styled.span`
+export const SalonPriceMenuServicePrice = styled.span`
   min-width: 100px;
   font-weight: 600;
   color: #fb923c;
@@ -158,13 +158,13 @@ export const SalonServiceMenuServicePrice = styled.span`
   }
 `;
 
-export const SalonServiceMenuButtonWrapper = styled.div`
+export const SalonPriceMenuButtonWrapper = styled.div`
   display: flex;
   width: 100%;
   justify-content: center;
 `;
 
-export const SalonServiceMenuBookingButton = styled.button`
+export const SalonPriceMenuBookingButton = styled.button`
   margin-top: 2rem;
   cursor: pointer;
   border: 1px solid #000000;

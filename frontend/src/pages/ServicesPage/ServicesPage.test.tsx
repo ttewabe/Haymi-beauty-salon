@@ -19,6 +19,13 @@ describe('ServicesPage', () => {
     fireEvent.click(button);
   });
 
+  it('renders the service menu below the Book Now action', () => {
+    render(<MemoryRouter><ServicesPage /></MemoryRouter>);
+    const button = screen.getByRole('button', { name: 'BOOK NOW' });
+    const menu = screen.getByText('Service menu');
+    expect(button.compareDocumentPosition(menu) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('renders services in a responsive grid without carousel controls', () => {
     render(<MemoryRouter><ServicesPage /></MemoryRouter>);
     expect(screen.queryByRole('button', { name: 'Scroll left' })).not.toBeInTheDocument();

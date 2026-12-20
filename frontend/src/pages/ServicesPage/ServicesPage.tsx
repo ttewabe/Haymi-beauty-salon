@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import SalonServiceFlipCard from '../../components/SalonServiceFlipCard';
+import SalonPriceMenu from '../../components/SalonPriceMenu';
 import { services } from '../../constants';
 import {
   ServicesPageCardGrid,
@@ -41,6 +42,7 @@ const ServicesPage: React.FC = () => {
             BOOK NOW
           </ServicesPageBookingButton>
         </ServicesPageBookingWrapper>
+        <SalonPriceMenu />
       </ServicesPageInner>
     </ServicesPageSection>
   );
