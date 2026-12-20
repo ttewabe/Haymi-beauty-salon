@@ -2,6 +2,7 @@ import { createBrowserRouter, type RouteObject } from 'react-router-dom';
 import ApplicationLayout from './ApplicationLayout';
 import GalleryPage from './pages/GalleryPage';
 import HomePage from './pages/HomePage';
+import ServicesPage from './pages/ServicesPage';
 
 export const appRoutes: RouteObject[] = [
   {
@@ -10,6 +11,7 @@ export const appRoutes: RouteObject[] = [
     children: [
       { index: true, element: <HomePage /> },
       { path: 'gallery', element: <GalleryPage /> },
+      { path: 'services', element: <ServicesPage /> },
     ],
   },
 ];

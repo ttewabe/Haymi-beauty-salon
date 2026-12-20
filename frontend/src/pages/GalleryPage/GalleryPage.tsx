@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { IoClose } from 'react-icons/io5';
 import GalleryImageTile from '../../components/GalleryImageTile';
 import Images from '../../shared/assets';
@@ -8,6 +8,8 @@ import {
   GalleryCategoryButton,
   GalleryCategoryScroller,
   GalleryPageContent,
+  GalleryPageBookingButton,
+  GalleryPageBookingWrapper,
   GalleryPageGrid,
   GalleryPageOverlay,
   GalleryPageContainer,
@@ -20,6 +22,7 @@ import {
 } from './GalleryPage.style';
 
 const GalleryPage: React.FC = () => {
+  const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const initial = params.get('category');
   const valid = categories.find((category) => category.name === initial)?.name ?? 'Haircuts & Trims';
@@ -108,6 +111,13 @@ const GalleryPage: React.FC = () => {
                 <GalleryImageTile key={image} image={image} category={selectedCategory} onClick={() => setSelectedImage(image)} />
               ))}
             </GalleryPageGrid>
+            <GalleryPageBookingWrapper>
+              <GalleryPageBookingButton
+                onClick={() => navigate('/#contacts', { state: { showContact: true } })}
+              >
+                BOOK NOW
+              </GalleryPageBookingButton>
+            </GalleryPageBookingWrapper>
           </GalleryPagePanel>
         </GalleryPageContent>
       </GalleryPageContainer>

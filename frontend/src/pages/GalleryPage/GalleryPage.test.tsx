@@ -19,4 +19,9 @@ describe('GalleryPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Close image' }));
     expect(screen.queryByAltText('Enlarged view')).not.toBeInTheDocument();
   });
+
+  it('renders a Book Now action', () => {
+    render(<MemoryRouter><GalleryPage /></MemoryRouter>);
+    expect(screen.getByRole('button', { name: 'BOOK NOW' })).toBeInTheDocument();
+  });
 });

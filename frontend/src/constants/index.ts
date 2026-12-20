@@ -130,7 +130,7 @@ export const reviews = [
 /* ------------------------------- Nav Links -------------------------------- */
 export const navLinks = [
   { id: 1, href: '#home', label: 'Home' },
-  { id: 2, href: '#services', label: 'Services' },
+  { id: 2, href: '/services', label: 'Services' },
   { id: 4, href: '/gallery', label: 'Gallery' },
 ];
 

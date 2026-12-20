@@ -62,7 +62,7 @@ const SalonHeader: React.FC = () => {
   const mobileLinks = navLinks.map((link) => (
     <Link
       key={link.id}
-      to={link.label === 'Gallery' ? '/gallery' : `/#${link.href.slice(1) || 'home'}`}
+      to={link.href.startsWith('/') ? link.href : `/#${link.href.slice(1) || 'home'}`}
       onClick={() => setIsMenuOpen(false)}
     >
       <MobileNavigationLink>{link.label}</MobileNavigationLink>
@@ -104,7 +104,7 @@ const SalonHeader: React.FC = () => {
           <DesktopNavigation>
             <DesktopHeaderDecorativeWrapper onClick={handleBookNow}><HeaderDecorativeCurlImage src="https://uploads-ssl.webflow.com/5d13857a4859bb32ead897a3/5d163e91e4cfbb4aa08691f3_Curl%20Right.svg" alt="Decor Right" /></DesktopHeaderDecorativeWrapper>
             {navLinks.slice(0, Math.ceil(navLinks.length / 2)).map((link) => (
-              <Link key={link.id} to={link.label === 'Gallery' ? '/gallery' : `/#${link.href.slice(1) || 'home'}`}>
+              <Link key={link.id} to={link.href.startsWith('/') ? link.href : `/#${link.href.slice(1) || 'home'}`}>
                 <DesktopNavigationLink>{link.label}</DesktopNavigationLink>
               </Link>
             ))}
@@ -112,7 +112,7 @@ const SalonHeader: React.FC = () => {
               <DesktopHeaderLogoLink><SalonHeaderLogoImage src={Images.mobileLogo} alt="Logo" /></DesktopHeaderLogoLink>
             </Link>
             {navLinks.slice(Math.ceil(navLinks.length / 2)).map((link) => (
-              <Link key={link.id} to={link.label === 'Gallery' ? '/gallery' : `/#${link.href.slice(1) || 'home'}`}>
+              <Link key={link.id} to={link.href.startsWith('/') ? link.href : `/#${link.href.slice(1) || 'home'}`}>
                 <DesktopNavigationLink>{link.label}</DesktopNavigationLink>
               </Link>
             ))}

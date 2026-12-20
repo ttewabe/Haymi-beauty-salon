@@ -5,7 +5,6 @@ import HomeHeroCarousel from '../../components/HomeHeroCarousel';
 import SalonServiceMenu from '../../components/SalonServiceMenu';
 import CustomerReviewCarousel from '../../components/CustomerReviewCarousel';
 import ContactPage from '../ContactPage';
-import ServicesPage from '../ServicesPage';
 import { HomePageSection, HomePageContainer } from './HomePage.style';
 
 interface ContactNavigationState {
@@ -20,7 +19,6 @@ const HomePage: React.FC = () => {
   return (
     <HomePageContainer>
       <HomeHeroCarousel />
-      <HomePageSection id="services"><ServicesPage /></HomePageSection>
       <SalonCallToActionSection />
       <HomePageSection id="pricing"><SalonServiceMenu /></HomePageSection>
       <CustomerReviewCarousel />

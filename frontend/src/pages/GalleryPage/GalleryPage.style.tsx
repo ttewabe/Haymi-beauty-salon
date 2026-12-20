@@ -110,6 +110,29 @@ export const GalleryPageGrid = styled.div`
   @media (min-width: 1024px) { grid-template-columns: repeat(4, 1fr); }
 `;
 
+export const GalleryPageBookingWrapper = styled.div`
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 2rem;
+`;
+
+export const GalleryPageBookingButton = styled.button`
+  cursor: pointer;
+  border-radius: 0.375rem;
+  background: #d97706;
+  padding: 0.75rem 1.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #ffffff;
+  filter: drop-shadow(0 4px 10px rgba(255, 215, 0, 0.6));
+
+  &:hover {
+    background: #ffffff;
+    color: #000000;
+  }
+`;
+
 export const GalleryImageModalOverlay = styled.div`
   position: fixed;
   inset: 0;

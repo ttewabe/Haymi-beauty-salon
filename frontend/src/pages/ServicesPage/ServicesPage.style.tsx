@@ -1,11 +1,15 @@
 import styled from 'styled-components';
 
 export const ServicesPageSection = styled.section`
-  padding: 3rem 1rem;
+  padding: 2rem 0;
   background: #000000;
   color: #ffffff;
 
   @media (min-width: 768px) {
+    padding: 3.5rem 2rem;
+  }
+
+  @media (min-width: 1024px) {
     padding: 3.5rem 7.5rem;
   }
 `;
@@ -15,111 +19,86 @@ export const ServicesPageInner = styled.div`
   margin: 0 auto;
 `;
 
+export const ServicesPageBookingWrapper = styled.div`
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+`;
+
+export const ServicesPageBookingButton = styled.button`
+  cursor: pointer;
+  border-radius: 0.375rem;
+  background: #d97706;
+  padding: 0.75rem 1.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #ffffff;
+  filter: drop-shadow(0 4px 10px rgba(255, 215, 0, 0.6));
+
+  &:hover {
+    background: #ffffff;
+    color: #000000;
+  }
+`;
+
 export const ServicesPageHeader = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
+  padding: 0 1rem;
   text-align: center;
 
   @media (min-width: 768px) {
     margin-bottom: 4rem;
+    padding: 0;
   }
 `;
 
 export const ServicesPageEyebrow = styled.p`
-  font-size: 1.5rem;
+  font-size: 1.125rem;
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: #f59e0b;
 
   @media (min-width: 768px) {
-    font-size: 1rem;
+    font-size: 1.25rem;
   }
 `;
 
 export const ServicesPageTitle = styled.h2`
   margin-top: 0.5rem;
-  font-size: 1.875rem;
+  font-size: 1.75rem;
   font-weight: 800;
   letter-spacing: 0.025em;
 
   @media (min-width: 768px) {
-    font-size: 2.25rem;
+    font-size: 2.5rem;
   }
 `;
 
-export const ServicesPageCarouselWrapper = styled.div`
-  position: relative;
-`;
-
-export const ServicesPageCarouselArrowButton = styled.button<{ $isLeft: boolean }>`
-  position: absolute;
-  top: 50%;
-  z-index: 10;
-  display: none;
-  width: 2.5rem;
-  height: 2.5rem;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  background: #d97706;
-  color: #ffffff;
-  transform: translateY(-50%);
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
-
-  &:hover {
-    background: #b45309;
-  }
-
-  ${({ $isLeft }) =>
-    $isLeft
-      ? 'left: 0; transform: translate(-4.5rem, -50%);'
-      : 'right: 0; transform: translate(3.75rem, -50%);'}
-
-  @media (min-width: 768px) {
-    display: flex;
-  }
-`;
-
-export const ServicesPageCarouselArrowIcon = styled.svg`
-  width: 1.5rem;
-  height: 1.5rem;
-`;
-
-export const ServicesPageCardScroller = styled.div`
-  display: flex;
+export const ServicesPageCardGrid = styled.div`
+  display: grid;
   width: 100%;
-  overflow-x: auto;
-  gap: 2.5rem;
-  padding-left: 3rem;
-  padding-bottom: 1rem;
-  scroll-snap-type: x mandatory;
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding: 0 1rem;
   filter: drop-shadow(0 4px 10px rgba(255, 215, 0, 0.6));
 
-  &::-webkit-scrollbar {
-    display: none;
-  }
-
   @media (min-width: 768px) {
-    padding-bottom: 2rem;
-  }
-`;
-
-export const ServicesPageCardWrapper = styled.div`
-  flex-shrink: 0;
-  width: 13rem;
-  margin-right: 1.5rem;
-  scroll-snap-align: start;
-
-  &:last-child {
-    margin-right: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding: 0 2rem;
   }
 
-  @media (min-width: 768px) {
-    width: 15rem;
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+    padding: 0 3rem;
+  }
+
+  @media (min-width: 1280px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 `;

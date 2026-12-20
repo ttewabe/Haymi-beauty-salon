@@ -7,9 +7,13 @@ interface FlippedProps {
 export const SalonServiceFlipCardContainer = styled.div`
   position: relative;
   width: 100%;
-  height: 21rem;
+  height: 18rem;
   cursor: pointer;
   perspective: 1000px;
+
+  @media (min-width: 768px) {
+    height: 21rem;
+  }
 `;
 
 export const SalonServiceFlipCardInner = styled.div<FlippedProps>`
@@ -45,10 +49,16 @@ export const SalonServiceFlipCardImage = styled.img`
 
 export const SalonServiceFlipCardTitle = styled.div`
   position: absolute;
-  bottom: 1.75rem;
-  left: 1.75rem;
-  padding: 1rem;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  padding: 0.75rem;
   background: #000000;
+
+  @media (min-width: 768px) {
+    bottom: 1.75rem;
+    left: 1.75rem;
+    padding: 1rem;
+  }
 `;
 
 export const SalonServiceFlipCardTitleText = styled.span`

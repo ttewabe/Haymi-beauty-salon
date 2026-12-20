@@ -25,4 +25,10 @@ describe('SalonHeader', () => {
     fireEvent.click(screen.getAllByText('Gallery').at(-1)!);
     expect(screen.getAllByRole('banner')[0]).toBeInTheDocument();
   });
+
+  it('links Services to its dedicated page', () => {
+    render(<MemoryRouter><SalonHeader /></MemoryRouter>);
+    const serviceLinks = screen.getAllByText('Services').map((element) => element.closest('a'));
+    expect(serviceLinks[0]).toHaveAttribute('href', '/services');
+  });
 });
