@@ -1,46 +1,35 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import Images from '../../shared/assets';
+import { FiCalendar } from 'react-icons/fi';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { navLinks } from '../../constants';
 import {
-  DesktopHeaderBookingButton,
-  DesktopHeaderBookingWrapper,
-  DesktopHeaderContainer,
-  DesktopHeaderLogoLink,
+  DesktopBookingButton,
   DesktopNavigation,
-  DesktopNavigationLink,
-  HeaderDecorativeCurlImage,
-  DesktopHeaderDecorativeWrapper,
-  SalonHeaderDivider,
-  SalonHeaderContainer,
-  SalonHeaderLogoImage,
-  HeaderLogoLink,
-  MobileHeaderMenuToggle,
+  HeaderActions,
+  HeaderBar,
+  HeaderBrand,
+  HeaderMonogram,
+  MobileBookingButton,
   MobileHeaderMenuIcon,
-  MobileNavigationDecorativeItem,
-  MobileHeaderBar,
-  MobileHeaderBookingButton,
-  MobileHeaderBookingWrapper,
-  MobileNavigationPanel,
-  MobileNavigationList,
-  MobileNavigationLink,
+  MobileHeaderMenuToggle,
+  MobileMenuCloseButton,
+  MobileNavigation,
+  NavigationLink,
+  SalonHeaderContainer,
 } from './SalonHeader.style';
 
 const SalonHeader: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-  const mobileRef = useRef<HTMLElement>(null);
-  const desktopRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const updateHeight = () => {
-      const height = Math.max(mobileRef.current?.offsetHeight ?? 0, desktopRef.current?.offsetHeight ?? 0);
-      document.documentElement.style.setProperty('--header-height', `${height}px`);
+      document.documentElement.style.setProperty('--header-height', `${headerRef.current?.offsetHeight ?? 0}px`);
     };
     const observer = new ResizeObserver(updateHeight);
-    if (mobileRef.current) observer.observe(mobileRef.current);
-    if (desktopRef.current) observer.observe(desktopRef.current);
+    if (headerRef.current) observer.observe(headerRef.current);
     updateHeight();
     return () => observer.disconnect();
   }, []);
@@ -59,78 +48,61 @@ const SalonHeader: React.FC = () => {
     setIsMenuOpen(false);
   };
 
-  const mobileLinks = navLinks.map((link) => (
-    <Link
-      key={link.id}
-      to={link.href.startsWith('/') ? link.href : `/#${link.href.slice(1) || 'home'}`}
-      onClick={() => setIsMenuOpen(false)}
-    >
-      <MobileNavigationLink>{link.label}</MobileNavigationLink>
-    </Link>
+  const navigationLinks = navLinks.map((link) => (
+    <NavigationLink key={link.id} to={link.href} onClick={() => setIsMenuOpen(false)}>
+      {link.label}
+    </NavigationLink>
   ));
 
   return (
-    <>
-      // Mobile header container
-      <SalonHeaderContainer ref={mobileRef} $isMobile>
-        <MobileHeaderBar>
-          <MobileHeaderMenuToggle onClick={() => setIsMenuOpen((open) => !open)} aria-label="Toggle menu">
+    <SalonHeaderContainer ref={headerRef}>
+      <HeaderBar>
+        <HeaderBrand
+          to="/"
+          onClick={() => {
+            setIsMenuOpen(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        >
+          <HeaderMonogram aria-hidden="true">HS</HeaderMonogram>
+          Haymi Salon
+        </HeaderBrand>
+        <DesktopNavigation aria-label="Main navigation">
+          {navigationLinks}
+        </DesktopNavigation>
+        <HeaderActions>
+          <DesktopBookingButton onClick={handleBookNow}>
+            <FiCalendar aria-hidden="true" size={18} />
+            Book Now
+          </DesktopBookingButton>
+          <MobileHeaderMenuToggle
+            type="button"
+            onClick={() => setIsMenuOpen((open) => !open)}
+            aria-label="Toggle menu"
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
+          >
             <MobileHeaderMenuIcon fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              {isMenuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              )}
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
             </MobileHeaderMenuIcon>
           </MobileHeaderMenuToggle>
-          <Link to="/#home">
-            <HeaderLogoLink><SalonHeaderLogoImage src={Images.mobileLogo} alt="Logo" /></HeaderLogoLink>
-          </Link>
-        </MobileHeaderBar>
-        {isMenuOpen && (
-          <MobileNavigationPanel>
-            <MobileNavigationList>
-              <MobileNavigationDecorativeItem onClick={handleBookNow}><HeaderDecorativeCurlImage src="https://uploads-ssl.webflow.com/5d13857a4859bb32ead897a3/5d163e91e4cfbb4aa08691f3_Curl%20Right.svg" alt="Decor Right" /></MobileNavigationDecorativeItem>
-              {mobileLinks}
-              <MobileNavigationDecorativeItem onClick={handleBookNow}><HeaderDecorativeCurlImage src="https://uploads-ssl.webflow.com/5d13857a4859bb32ead897a3/5d163e91e4cfbb4aa08691f3_Curl%20Right.svg" alt="Decor Right" /></MobileNavigationDecorativeItem>
-            </MobileNavigationList>
-            <MobileHeaderBookingWrapper onClick={handleBookNow}><MobileHeaderBookingButton>BOOK NOW</MobileHeaderBookingButton></MobileHeaderBookingWrapper>
-          </MobileNavigationPanel>
-        )}
-        <SalonHeaderDivider $isDesktop={false} />
-      </SalonHeaderContainer>
-
-// Desktop header container
-      <SalonHeaderContainer ref={desktopRef} $isMobile={false}>
-        <DesktopHeaderContainer>
-          <DesktopNavigation>
-            <DesktopHeaderDecorativeWrapper onClick={handleBookNow}><HeaderDecorativeCurlImage src="https://uploads-ssl.webflow.com/5d13857a4859bb32ead897a3/5d163e91e4cfbb4aa08691f3_Curl%20Right.svg" alt="Decor Right" /></DesktopHeaderDecorativeWrapper>
-            {navLinks.slice(0, Math.ceil(navLinks.length / 2)).map((link) => (
-              <Link
-                key={link.id}
-                to={link.href.startsWith('/') ? link.href : `/#${link.href.slice(1) || 'home'}`}
-              >
-                <DesktopNavigationLink>{link.label}</DesktopNavigationLink>
-              </Link>
-            ))}
-            <Link to="/#home" aria-label="Haymi Beauty Salon home">
-              <DesktopHeaderLogoLink><SalonHeaderLogoImage src={Images.mobileLogo} alt="Logo" /></DesktopHeaderLogoLink>
-            </Link>
-            {navLinks.slice(Math.ceil(navLinks.length / 2)).map((link) => (
-              <Link
-                key={link.id}
-                to={link.href.startsWith('/') ? link.href : `/#${link.href.slice(1) || 'home'}`}
-              >
-                <DesktopNavigationLink>{link.label}</DesktopNavigationLink>
-              </Link>
-            ))}
-            <DesktopHeaderDecorativeWrapper onClick={handleBookNow}><HeaderDecorativeCurlImage src="https://uploads-ssl.webflow.com/5d13857a4859bb32ead897a3/5d163e91e4cfbb4aa08691f3_Curl%20Right.svg" alt="Decor Right" /></DesktopHeaderDecorativeWrapper>
-          </DesktopNavigation>
-          <DesktopHeaderBookingWrapper><DesktopHeaderBookingButton onClick={handleBookNow}>BOOK NOW</DesktopHeaderBookingButton></DesktopHeaderBookingWrapper>
-        </DesktopHeaderContainer>
-        <SalonHeaderDivider $isDesktop />
-      </SalonHeaderContainer>
-    </>
+        </HeaderActions>
+      </HeaderBar>
+      {isMenuOpen && (
+        <MobileNavigation id="mobile-navigation" aria-label="Mobile navigation">
+          <MobileMenuCloseButton type="button" aria-label="Close menu" onClick={() => setIsMenuOpen(false)}>
+            <MobileHeaderMenuIcon fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </MobileHeaderMenuIcon>
+          </MobileMenuCloseButton>
+          {navigationLinks}
+          <MobileBookingButton onClick={handleBookNow}>
+            <FiCalendar aria-hidden="true" size={18} />
+            Book Now
+          </MobileBookingButton>
+        </MobileNavigation>
+      )}
+    </SalonHeaderContainer>
   );
 };
 
