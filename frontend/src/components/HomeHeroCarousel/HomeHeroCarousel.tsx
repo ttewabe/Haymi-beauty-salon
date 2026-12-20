@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { slides, type HeroSlideAction } from '../../constants';
 import {
   HomeHeroCarouselActions,
@@ -20,7 +20,6 @@ import {
 
 const HomeHeroCarousel: React.FC = () => {
   const [index, setIndex] = useState(0);
-  const location = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -31,14 +30,9 @@ const HomeHeroCarousel: React.FC = () => {
   const handleSlideAction = (action: HeroSlideAction) => {
     const target = action === 'book-now' ? 'contacts' : 'services';
 
-    if (location.pathname !== '/') {
-      navigate(`/#${target}`);
-    } else {
-      document.getElementById(target)?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-      });
-    }
+    navigate(`/#${target}`, {
+      state: action === 'book-now' ? { showContact: true } : undefined,
+    });
   };
 
   return (

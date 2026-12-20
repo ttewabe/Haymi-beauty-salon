@@ -1,15 +1,12 @@
 import React from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import Images from '../../shared/assets';
 import { SalonCallToActionBookingButton, SalonCallToActionContent, SalonCallToActionSectionContainer, SalonCallToActionDescription, SalonCallToActionTitle } from './SalonCallToActionSection.style';
 
 const SalonCallToActionSection: React.FC = () => {
-  const location = useLocation();
   const navigate = useNavigate();
   const handleBookNow = () =>
-    location.pathname !== '/'
-      ? navigate('/#contacts')
-      : document.getElementById('contacts')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    navigate('/#contacts', { state: { showContact: true } });
 
   return (
     <SalonCallToActionSectionContainer style={{ backgroundImage: `url(${Images.blurBackgroundBelowWarmWelcome})` }}>

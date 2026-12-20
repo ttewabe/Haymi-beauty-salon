@@ -1,5 +1,5 @@
 import React from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import Images from '../../shared/assets';
 import { MENU_ITEMS } from '../../constants';
 import {
@@ -28,12 +28,9 @@ import {
 } from './SalonServiceMenu.style';
 
 const SalonServiceMenu: React.FC = () => {
-  const location = useLocation();
   const navigate = useNavigate();
   const handleBookNow = () =>
-    location.pathname !== '/'
-      ? navigate('/#contacts')
-      : document.getElementById('contacts')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    navigate('/#contacts', { state: { showContact: true } });
 
   return (
     <SalonServiceMenuSection style={{ backgroundImage: `url(${Images.welcome})` }}>

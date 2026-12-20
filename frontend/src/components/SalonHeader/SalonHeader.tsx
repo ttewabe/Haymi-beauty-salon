@@ -55,8 +55,7 @@ const SalonHeader: React.FC = () => {
   }, [location]);
 
   const handleBookNow = () => {
-    if (location.pathname !== '/') navigate('/#contacts');
-    else document.getElementById('contacts')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    navigate('/#contacts', { state: { showContact: true } });
     setIsMenuOpen(false);
   };
 
