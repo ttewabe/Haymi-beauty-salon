@@ -14,14 +14,14 @@ describe('ServicesPage', () => {
 
   it('renders a Book Now action', () => {
     render(<MemoryRouter><ServicesPage /></MemoryRouter>);
-    const button = screen.getByRole('button', { name: 'BOOK NOW' });
+    const button = screen.getAllByRole('button', { name: 'Book Now' })[0];
     expect(button).toBeInTheDocument();
     fireEvent.click(button);
   });
 
   it('renders the service menu below the Book Now action', () => {
     render(<MemoryRouter><ServicesPage /></MemoryRouter>);
-    const button = screen.getByRole('button', { name: 'BOOK NOW' });
+    const button = screen.getAllByRole('button', { name: 'Book Now' })[0];
     const menu = screen.getByText('Service menu');
     expect(button.compareDocumentPosition(menu) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });

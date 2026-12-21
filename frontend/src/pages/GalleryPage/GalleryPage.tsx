@@ -115,7 +115,7 @@ const GalleryPage: React.FC = () => {
               <GalleryPageBookingButton
                 onClick={() => navigate('/#contacts', { state: { showContact: true } })}
               >
-                BOOK NOW
+                Book Now
               </GalleryPageBookingButton>
             </GalleryPageBookingWrapper>
           </GalleryPagePanel>

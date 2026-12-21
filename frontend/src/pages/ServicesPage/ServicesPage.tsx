@@ -39,7 +39,7 @@ const ServicesPage: React.FC = () => {
           <ServicesPageBookingButton
             onClick={() => navigate('/#contacts', { state: { showContact: true } })}
           >
-            BOOK NOW
+            Book Now
           </ServicesPageBookingButton>
         </ServicesPageBookingWrapper>
         <SalonPriceMenu />

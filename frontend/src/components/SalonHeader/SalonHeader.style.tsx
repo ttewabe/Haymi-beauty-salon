@@ -1,5 +1,6 @@
 import styled from 'styled-components';
 import { Link, NavLink } from 'react-router-dom';
+import BookingButton from '../BookingButton';
 
 export const SalonHeaderContainer = styled.header`
   position: fixed;
@@ -128,40 +129,13 @@ export const HeaderActions = styled.div`
   }
 `;
 
-export const HeaderBookingButton = styled.button`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  padding: 0.8rem 1.75rem;
-  background: linear-gradient(90deg, #007bff, #00d48a);
-  color: #ffffff;
-  font-size: 1.125rem;
-  font-weight: 800;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: filter 180ms ease, box-shadow 180ms ease, transform 180ms ease;
-
-  &:hover {
-    filter: brightness(1.1);
-    box-shadow: 0 0 18px rgba(0, 174, 193, 0.35);
-    transform: translateY(-1px);
-  }
-
-  &:focus-visible {
-    outline: 2px solid #ffffff;
-    outline-offset: 3px;
-  }
-
-`;
-
-export const DesktopBookingButton = styled(HeaderBookingButton)`
+export const DesktopBookingButton = styled(BookingButton)`
   @media (max-width: 899px) {
     display: none;
   }
 `;
 
-export const MobileBookingButton = styled(HeaderBookingButton)`
+export const MobileBookingButton = styled(BookingButton)`
   align-self: flex-start;
   margin: 0.75rem;
 `;

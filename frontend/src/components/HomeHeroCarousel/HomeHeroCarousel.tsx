@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { slides, type HeroSlideAction } from '../../constants';
+import BookingButton from '../BookingButton';
 import {
   HomeHeroCarouselActions,
   HomeHeroCarouselDescription,
@@ -39,6 +40,9 @@ const HomeHeroCarousel: React.FC = () => {
     <HomeHeroCarouselSection>
       {slides.map((slide, slideIndex) => {
         const isActive = slideIndex === index;
+        const ActionButton = slide.action === 'book-now'
+          ? BookingButton
+          : HomeHeroCarouselLearnMoreButton;
 
         return (
           <HomeHeroCarouselSlide key={slide.id} $isActive={isActive} aria-hidden={!isActive}>
@@ -54,11 +58,11 @@ const HomeHeroCarousel: React.FC = () => {
                 <HomeHeroCarouselTitle>{slide.title}</HomeHeroCarouselTitle>
                 <HomeHeroCarouselDescription>{slide.description}</HomeHeroCarouselDescription>
                 <HomeHeroCarouselActions>
-                  <HomeHeroCarouselLearnMoreButton
+                  <ActionButton
                     onClick={() => handleSlideAction(slide.action)}
                   >
                     {slide.cta}
-                  </HomeHeroCarouselLearnMoreButton>
+                  </ActionButton>
                   {slide.phone && <HomeHeroCarouselPhone>{slide.phone}</HomeHeroCarouselPhone>}
                 </HomeHeroCarouselActions>
               </HomeHeroCarouselTextContent>

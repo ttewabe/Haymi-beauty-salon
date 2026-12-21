@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+export { default as ServicesPageBookingButton } from '../../components/BookingButton';
 
 export const ServicesPageSection = styled.section`
   padding: calc(var(--header-height, 81px) + 2rem) 0 2rem;
@@ -23,22 +24,6 @@ export const ServicesPageBookingWrapper = styled.div`
   display: flex;
   justify-content: center;
   margin-top: 2rem;
-`;
-
-export const ServicesPageBookingButton = styled.button`
-  cursor: pointer;
-  border-radius: 0.375rem;
-  background: #d97706;
-  padding: 0.75rem 1.5rem;
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: #ffffff;
-  filter: drop-shadow(0 4px 10px rgba(255, 215, 0, 0.6));
-
-  &:hover {
-    background: #ffffff;
-    color: #000000;
-  }
 `;
 
 export const ServicesPageHeader = styled.div`

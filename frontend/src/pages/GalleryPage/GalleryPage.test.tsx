@@ -22,6 +22,6 @@ describe('GalleryPage', () => {
 
   it('renders a Book Now action', () => {
     render(<MemoryRouter><GalleryPage /></MemoryRouter>);
-    expect(screen.getByRole('button', { name: 'BOOK NOW' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Book Now' })).toBeInTheDocument();
   });
 });

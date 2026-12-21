@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+export { default as AboutBookingButton } from '../BookingButton';
 
 export const AboutIntroductionSection = styled.section`
   display: flex;
@@ -45,19 +46,4 @@ export const AboutIntroductionDescription = styled.p`
   font-size: 1rem;
   line-height: 1.625;
   color: #374151;
-`;
-
-export const AboutBookingButton = styled.button`
-  cursor: pointer;
-  border-radius: 0.375rem;
-  background: #d97706;
-  padding: 0.75rem 1.5rem;
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: #ffffff;
-
-  &:hover {
-    background: #ffffff;
-    color: #000000;
-  }
 `;

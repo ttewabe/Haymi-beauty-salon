@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import BookingButton from '../BookingButton';
 
 export const SalonPriceMenuSection = styled.section`
   position: relative;
@@ -164,20 +165,6 @@ export const SalonPriceMenuButtonWrapper = styled.div`
   justify-content: center;
 `;
 
-export const SalonPriceMenuBookingButton = styled.button`
+export const SalonPriceMenuBookingButton = styled(BookingButton)`
   margin-top: 2rem;
-  cursor: pointer;
-  border: 1px solid #000000;
-  border-radius: 0.125rem;
-  background: #d97706;
-  padding: 0.75rem 1.5rem;
-  font-size: 2.25rem;
-  font-weight: 700;
-  color: #ffffff;
-  filter: drop-shadow(0 4px 10px rgba(255, 215, 0, 0.6));
-
-  &:hover {
-    background: #ffffff;
-    color: #000000;
-  }
 `;

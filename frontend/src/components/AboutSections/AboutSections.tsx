@@ -34,7 +34,7 @@ const AboutSections: React.FC = () => {
           <AboutBookingButton
             onClick={() => navigate('/#contacts', { state: { showContact: true } })}
           >
-            BOOK NOW
+            Book Now
           </AboutBookingButton>
         </AboutIntroductionText>
       </AboutIntroductionSection>
