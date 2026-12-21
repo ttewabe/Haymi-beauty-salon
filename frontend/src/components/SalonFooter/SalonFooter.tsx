@@ -1,48 +1,84 @@
 import React from 'react';
-import Images from '../../shared/assets';
-import { contactInfo } from '../../constants';
+import { FaFacebookF, FaInstagram, FaTelegram, FaTiktok } from 'react-icons/fa';
+import { FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
+import { contactInfo, navLinks } from '../../constants';
 import {
-  SalonFooterBrand,
-  SalonFooterContactDetails,
+  SalonFooterBottom,
+  SalonFooterBrandLink,
+  SalonFooterBrandName,
+  SalonFooterBrandSubtitle,
+  SalonFooterContact,
+  SalonFooterContactItem,
   SalonFooterContactList,
-  SalonFooterContactTitle,
-  SalonFooterCopyright,
   SalonFooterContent,
-  SalonFooterLogo,
   SalonFooterContainer,
-  SalonFooterTop,
-  SalonFooterFacebookIcon,
-  SalonFooterInstagramIcon,
+  SalonFooterDescription,
+  SalonFooterHeading,
+  SalonFooterInner,
+  SalonFooterMonogram,
+  SalonFooterNavigation,
+  SalonFooterNavigationHeading,
+  SalonFooterNavigationLink,
+  SalonFooterNavigationList,
   SalonFooterSocialLink,
   SalonFooterSocialLinks,
-  SalonFooterTelegramIcon,
-  SalonFooterTikTokIcon,
+  SalonFooterTagline,
 } from './SalonFooter.style';
+
+const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'instant' });
 
 const SalonFooter: React.FC = () => (
   <SalonFooterContainer>
-    <SalonFooterTop>
+    <SalonFooterInner>
       <SalonFooterContent>
-        <SalonFooterBrand>
-          <SalonFooterLogo src={Images.mobileLogo} alt="logo" />
+        <div>
+          <SalonFooterBrandLink to="/" onClick={scrollToTop}>
+            <SalonFooterMonogram aria-hidden="true">HS</SalonFooterMonogram>
+            <SalonFooterBrandName>
+              Haymi Salon
+              <SalonFooterBrandSubtitle>HAIR &amp; BEAUTY</SalonFooterBrandSubtitle>
+            </SalonFooterBrandName>
+          </SalonFooterBrandLink>
+          <SalonFooterDescription>
+            A friendly hair and beauty salon in Lavon, helping you find a look that reflects you.
+          </SalonFooterDescription>
           <SalonFooterSocialLinks>
-            <SalonFooterSocialLink href="https://www.facebook.com/haymanot.d.terefe/" aria-label="Facebook"><SalonFooterFacebookIcon /></SalonFooterSocialLink>
-            <SalonFooterSocialLink href="https://www.instagram.com/haymitewa/" aria-label="Instagram"><SalonFooterInstagramIcon /></SalonFooterSocialLink>
-            <SalonFooterSocialLink href="https://t.me/haymitewa" aria-label="Telegram"><SalonFooterTelegramIcon /></SalonFooterSocialLink>
-            <SalonFooterSocialLink href="https://www.tiktok.com/@haymi5048?_t=ZT-90c7SidD2bn&_r=1" aria-label="TikTok"><SalonFooterTikTokIcon /></SalonFooterSocialLink>
+            <SalonFooterSocialLink $platform="facebook" href="https://www.facebook.com/haymanot.d.terefe/" aria-label="Facebook"><FaFacebookF aria-hidden="true" /></SalonFooterSocialLink>
+            <SalonFooterSocialLink $platform="instagram" href="https://www.instagram.com/haymitewa/" aria-label="Instagram"><FaInstagram aria-hidden="true" /></SalonFooterSocialLink>
+            <SalonFooterSocialLink $platform="telegram" href="https://t.me/haymitewa" aria-label="Telegram"><FaTelegram aria-hidden="true" /></SalonFooterSocialLink>
+            <SalonFooterSocialLink $platform="tiktok" href="https://www.tiktok.com/@haymi5048?_t=ZT-90c7SidD2bn&_r=1" aria-label="TikTok"><FaTiktok aria-hidden="true" /></SalonFooterSocialLink>
           </SalonFooterSocialLinks>
-        </SalonFooterBrand>
-        <SalonFooterContactDetails>
-          <SalonFooterContactTitle>CONTACT DETAILS</SalonFooterContactTitle>
+        </div>
+        <SalonFooterNavigation aria-label="Footer navigation">
+          <SalonFooterNavigationHeading>Explore</SalonFooterNavigationHeading>
+          <SalonFooterNavigationList>
+            <li><SalonFooterNavigationLink to="/" onClick={scrollToTop}>Home</SalonFooterNavigationLink></li>
+            {navLinks.map((link) => (
+              <li key={link.id}>
+                <SalonFooterNavigationLink
+                  to={link.href}
+                  onClick={link.href === '/about#about' ? undefined : scrollToTop}
+                >
+                  {link.label}
+                </SalonFooterNavigationLink>
+              </li>
+            ))}
+          </SalonFooterNavigationList>
+        </SalonFooterNavigation>
+        <SalonFooterContact>
+          <SalonFooterHeading>Connect With Us</SalonFooterHeading>
           <SalonFooterContactList>
-            <p>Phone: {contactInfo.phone}</p>
-            <p>Email: {contactInfo.email}</p>
-            <p>Address: {contactInfo.address}</p>
+            <SalonFooterContactItem>{contactInfo.address}<FiMapPin aria-hidden="true" /></SalonFooterContactItem>
+            <SalonFooterContactItem><a href={`tel:${contactInfo.phone.replace(/[^\d+]/g, '')}`}>{contactInfo.phone}</a><FiPhone aria-hidden="true" /></SalonFooterContactItem>
+            <SalonFooterContactItem><a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a><FiMail aria-hidden="true" /></SalonFooterContactItem>
           </SalonFooterContactList>
-        </SalonFooterContactDetails>
+        </SalonFooterContact>
       </SalonFooterContent>
-    </SalonFooterTop>
-    <SalonFooterCopyright>© {new Date().getFullYear()} Haymi Beauty Lounge. All rights reserved.</SalonFooterCopyright>
+      <SalonFooterBottom>
+        <p>© {new Date().getFullYear()} <strong>Haymi Beauty Lounge.</strong> All rights reserved.</p>
+        <SalonFooterTagline>Styles that reflect you</SalonFooterTagline>
+      </SalonFooterBottom>
+    </SalonFooterInner>
   </SalonFooterContainer>
 );
 

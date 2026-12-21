@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom/vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { appRoutes } from './router';
@@ -28,7 +28,7 @@ describe('router', () => {
     const router = createMemoryRouter(appRoutes, { initialEntries: [path] });
     render(<RouterProvider router={router} />);
 
-    fireEvent.click(screen.getByText('About'));
+    fireEvent.click(within(screen.getByRole('banner')).getByText('About'));
     expect(router.state.location.pathname).toBe('/about');
     expect(screen.getByRole('heading', { name: /HAVE PERFECT/ })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'TIME FOR A CHANGE?' })).toBeInTheDocument();
@@ -38,7 +38,7 @@ describe('router', () => {
     expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
 
     vi.mocked(HTMLElement.prototype.scrollIntoView).mockClear();
-    fireEvent.click(screen.getByText('About'));
+    fireEvent.click(within(screen.getByRole('banner')).getByText('About'));
     expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
   });
 
@@ -63,6 +63,21 @@ describe('router', () => {
     expect(screen.getByRole('heading', { name: 'What We Do' })).toBeInTheDocument();
   });
 
+  it('navigates from the footer to About and back to the top of Home', () => {
+    const router = createMemoryRouter(appRoutes, { initialEntries: ['/gallery'] });
+    render(<RouterProvider router={router} />);
+    const footer = within(screen.getByRole('contentinfo'));
+
+    fireEvent.click(footer.getByRole('link', { name: 'About' }));
+    expect(router.state.location.pathname).toBe('/about');
+    expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
+
+    vi.mocked(window.scrollTo).mockClear();
+    fireEvent.click(footer.getByRole('link', { name: 'Home' }));
+    expect(router.state.location.pathname).toBe('/');
+    expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'instant' });
+  });
+
   it.each(['/services', '/gallery'])('returns to home when %s is refreshed', (path) => {
     const navigationEntry: PerformanceEntry & { type: string } = {
       entryType: 'navigation',
@@ -80,7 +95,7 @@ describe('router', () => {
     expect(screen.getByRole('heading', { name: /HAVE PERFECT/ })).toBeInTheDocument();
     expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'instant' });
 
-    fireEvent.click(screen.getByText(path === '/services' ? 'Services' : 'Gallery'));
+    fireEvent.click(within(screen.getByRole('banner')).getByText(path === '/services' ? 'Services' : 'Gallery'));
     expect(router.state.location.pathname).toBe(path);
   });
 });
