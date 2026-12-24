@@ -42,13 +42,13 @@ export const HeaderBrand = styled(Link)`
   gap: 0.7rem;
   flex-shrink: 0;
   color: #ffffff;
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   font-weight: 800;
   white-space: nowrap;
 
   @media (max-width: 480px) {
     gap: 0.5rem;
-    font-size: 1.05rem;
+    font-size: 1.15rem;
   }
 
   @media (max-width: 380px) {
@@ -92,7 +92,7 @@ export const NavigationLink = styled(NavLink)`
   position: relative;
   padding: 0.75rem 0;
   color: #cbd5e1;
-  font-size: 1.125rem;
+  font-size: 1.4rem;
   font-weight: 800;
   white-space: nowrap;
   transition: color 180ms ease;
@@ -137,7 +137,8 @@ export const DesktopBookingButton = styled(BookingButton)`
 
 export const MobileBookingButton = styled(BookingButton)`
   align-self: flex-start;
-  margin: 0.75rem;
+  font-size: 1.3rem;
+  padding: 0 0.7rem;
 `;
 
 const MenuIconButton = styled.button`
@@ -194,8 +195,8 @@ export const MobileNavigation = styled.nav`
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 
   ${NavigationLink} {
-    padding: 0.75rem;
-    font-size: 1.25rem;
+    padding: 0.5rem;
+    font-size: 1.3rem;
   }
 
   @media (min-width: 900px) {
